@@ -60,17 +60,22 @@ Y ajouter les secrets (credentials du PDP de test) :
 
 Tant qu'ils sont absents, le job d'intégration s'exécute mais les tests sont **skippés** (pas d'échec).
 
-### b) Secret `NUGET_API_KEY` (publication NuGet)
+### b) Publication NuGet sans clé (Trusted Publishing)
 
-1. Sur [nuget.org](https://www.nuget.org) → **API Keys** → créer une clé (scope push, globs
-   `Neotimo.XpZ12013.*`).
-2. GitHub → **Settings → Secrets and variables → Actions → New repository secret** :
-   `NUGET_API_KEY` = la clé.
+Aucun secret à poser : `release.yml` échange un jeton GitHub contre une clé NuGet valable une heure.
+Il s'appuie sur la règle [Trusted Publishing](https://www.nuget.org/account/trustedpublishing)
+« xpz12013-sdk GitHub release » :
+
+| Champ | Valeur |
+|-------|--------|
+| Package owner | `Avenir-Numerique` (doit être propriétaire des paquets) |
+| Repository | `Avenir-Numerique/xpz12013-sdk` |
+| Workflow | `release.yml` (ne pas renommer le fichier sans modifier la règle) |
+| Droits | nouvelles versions de `Neotimo.XpZ12013.*` uniquement |
 
 Avec gh :
 
 ```powershell
-gh secret set NUGET_API_KEY --body "<clé>"
 gh secret set XPZ_FLOW_URL --env sandbox --body "<url>"   # idem pour les autres XPZ_*
 ```
 
@@ -84,6 +89,12 @@ Le workflow `release.yml` se déclenche sur un tag `v*` et publie les deux paque
 ```powershell
 git tag v1.3.0          # version alignée sur la norme XP Z12-013
 git push origin v1.3.0
+```
+
+Pour publier un tag existant (après un échec, par exemple), sans le déplacer :
+
+```powershell
+gh workflow run release.yml -f tag=v1.4.0
 ```
 
 > **Versionnage** : le SDK est versionné sur la **version de norme couverte** (ici 1.3.0).
