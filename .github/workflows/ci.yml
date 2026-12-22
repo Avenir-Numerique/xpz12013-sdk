@@ -73,6 +73,7 @@ jobs:
       - name: Integration tests (sandbox)
         run: dotnet test tests/XpZ12013.Sdk.IntegrationTests/XpZ12013.Sdk.IntegrationTests.csproj -c Release --verbosity normal
         env:
+          XPZ_API_KEY: ${{ secrets.XPZ_API_KEY }}
           XPZ_FLOW_URL: ${{ secrets.XPZ_FLOW_URL }}
           XPZ_DIRECTORY_URL: ${{ secrets.XPZ_DIRECTORY_URL }}
           XPZ_CLIENT_ID: ${{ secrets.XPZ_CLIENT_ID }}

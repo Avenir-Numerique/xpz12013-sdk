@@ -9,25 +9,22 @@
     <url>https://github.com/openapitools/openapi-generator</url>
     <description>OpenAPI Java</description>
     <scm>
-        <connection>scm:git:git@github.com:openapitools/openapi-generator.git</connection>
-        <developerConnection>scm:git:git@github.com:openapitools/openapi-generator.git</developerConnection>
-        <url>https://github.com/openapitools/openapi-generator</url>
+        <connection>scm:git:https://github.com/Avenir-Numerique/xpz12013-sdk.git</connection>
+        <url>https://github.com/Avenir-Numerique/xpz12013-sdk</url>
     </scm>
 
     <licenses>
         <license>
-            <name>Unlicense</name>
-            <url>http://unlicense.org</url>
+            <name>MIT</name>
+            <url>https://github.com/Avenir-Numerique/xpz12013-sdk/blob/main/LICENSE</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
 
     <developers>
         <developer>
-            <name>OpenAPI-Generator Contributors</name>
-            <email>team@openapitools.org</email>
-            <organization>OpenAPITools.org</organization>
-            <organizationUrl>http://openapitools.org</organizationUrl>
+            <name>Avenir Numérique (Neotimo)</name>
+            <organizationUrl>https://github.com/Avenir-Numerique/xpz12013-sdk</organizationUrl>
         </developer>
     </developers>
 

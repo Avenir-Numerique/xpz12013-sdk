@@ -1,11 +1,11 @@
 [tool.poetry]
 name = "neotimo_xpz12013_directory"
 version = "1.4.0"
-description = "AFNOR Directory Service"
-authors = ["AFNOR <sg5@afnor.org>"]
-license = "NoLicense"
+description = "Client Python du Directory Service de la norme AFNOR XP Z12-013"
+authors = ["Avenir Numérique (Neotimo)"]
+license = "MIT"
 readme = "README.md"
-repository = "https://github.com/GIT_USER_ID/GIT_REPO_ID"
+repository = "https://github.com/Avenir-Numerique/xpz12013-sdk"
 keywords = ["OpenAPI", "OpenAPI-Generator", "AFNOR Directory Service"]
 include = ["neotimo_xpz12013_directory/py.typed"]
 
