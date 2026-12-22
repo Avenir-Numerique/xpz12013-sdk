@@ -48,7 +48,14 @@ Au push, les workflows **CI** et **Generate clients** se déclenchent.
 ### a) Environnement `sandbox` (tests d'intégration)
 
 GitHub → **Settings → Environments → New environment** : `sandbox`.
-Y ajouter les secrets (credentials du PDP de test) :
+Pour le bac à sable Neotimo, un seul secret suffit : `XPZ_API_KEY`, une clé `ak_test_…` (les tests
+refusent toute autre clé). La commande demande la valeur sans l'afficher :
+
+```powershell
+gh secret set XPZ_API_KEY --env sandbox --repo Avenir-Numerique/xpz12013-sdk
+```
+
+Pour une autre plateforme, y ajouter plutôt ses accès OAuth2 :
 
 | Secret | Valeur |
 |--------|--------|
@@ -113,9 +120,45 @@ gh workflow run release.yml -f tag=v1.4.0
 
 ---
 
-## 5. Publication des clients multi-langues (étape ultérieure)
+## 5. Publication des clients multi-langues
 
-Les clients générés (`/clients`) sont présents mais pas encore publiés sur npm / PyPI / Maven.
-À faire quand on décide de les diffuser : ajouter un workflow par registre
-(`npm publish`, `twine upload`, `mvn deploy`) avec les secrets correspondants
-(`NPM_TOKEN`, `PYPI_TOKEN`, identifiants Sonatype).
+Le workflow `publish-clients.yml` publie les clients de `clients/`, à la version de leur génération.
+Il se lance à la main, par registre, ou pour les trois sur un tag `clients-v*` :
+
+```powershell
+gh workflow run publish-clients.yml -f target=maven   # ou npm, pypi, all
+```
+
+| Registre | Paquets | Accès |
+|----------|---------|-------|
+| GitHub Packages (Maven) | `fr.neotimo:xpz12013-flow`, `fr.neotimo:xpz12013-directory` | `GITHUB_TOKEN`, rien à configurer |
+| PyPI | `neotimo-xpz12013-flow`, `neotimo-xpz12013-directory` | Trusted Publishing |
+| npm | `@neotimo/xpz12013-flow`, `@neotimo/xpz12013-directory` | Trusted Publishing |
+
+### PyPI
+
+Avant la première publication, déclarer un « pending publisher » par paquet sur
+<https://pypi.org/manage/account/publishing/>. Il crée le projet au premier envoi :
+
+| Champ | Flow | Directory |
+|-------|------|-----------|
+| PyPI project name | `neotimo-xpz12013-flow` | `neotimo-xpz12013-directory` |
+| Owner / Repository | `Avenir-Numerique` / `xpz12013-sdk` | idem |
+| Workflow name | `publish-clients.yml` | idem |
+| Environment name | `pypi-flow` | `pypi-directory` |
+
+### npm
+
+La règle se crée dans les réglages d'un paquet existant : la première version se publie donc à la main,
+avec un compte membre de l'organisation npm `neotimo` :
+
+```powershell
+npm login
+cd clients/typescript/flow        # puis clients/typescript/directory
+npm install
+npm publish --access public
+```
+
+Ensuite, sur npmjs.com, dans **Settings → Trusted Publisher** de chaque paquet : GitHub Actions,
+`Avenir-Numerique` / `xpz12013-sdk`, workflow `publish-clients.yml`, action `npm publish` autorisée. npm
+supprime une règle qui n'a pas servi sous 2 jours : la créer juste avant la publication suivante.

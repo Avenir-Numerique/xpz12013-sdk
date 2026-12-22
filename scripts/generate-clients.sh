@@ -90,4 +90,6 @@ generate java "$FLOW_SPEC"      "$OUT_DIR/java/flow"      "$CONFIG_DIR/java.json
 generate java "$DIRECTORY_SPEC" "$OUT_DIR/java/directory" "$CONFIG_DIR/java.json" \
   --additional-properties="groupId=fr.neotimo,artifactId=xpz12013-directory,artifactVersion=${VERSION},invokerPackage=fr.neotimo.xpz12013.directory,apiPackage=fr.neotimo.xpz12013.directory.api,modelPackage=fr.neotimo.xpz12013.directory.model"
 
+python "$ROOT/scripts/patch-client-metadata.py" "$OUT_DIR"
+
 echo "OK  Clients generes dans clients/ (TypeScript, Python, Java)."

@@ -13,6 +13,8 @@
 """  # noqa: E501
 
 
+from pathlib import Path
+
 from setuptools import setup, find_packages  # noqa: H301
 
 # To install the library, run the following
@@ -34,17 +36,15 @@ REQUIRES = [
 setup(
     name=NAME,
     version=VERSION,
-    description="AFNOR Flow Service",
-    author="AFNOR",
-    author_email="sg5@afnor.org",
-    url="",
+    description="Client Python du Flow Service de la norme AFNOR XP Z12-013",
+    author="Avenir Numérique (Neotimo)",
+    license="MIT",
+    url="https://github.com/Avenir-Numerique/xpz12013-sdk",
     keywords=["OpenAPI", "OpenAPI-Generator", "AFNOR Flow Service"],
     install_requires=REQUIRES,
     packages=find_packages(exclude=["test", "tests"]),
     include_package_data=True,
     long_description_content_type='text/markdown',
-    long_description="""\
-    # The __Flow Service API__ allows to:   - Upload a flow.   - Retrieve information related to a set of flows.   - Download a flow given its identifier  # The resources of the API are :   - &#x60;flows&#x60; : with creation and retrieval methods.   - &#x60;webhooks&#x60; : creation, delete, list  # Worflow example:   - &#x60;POST /flows&#x60; : upload a flow, holding information &amp; content   - &#x60;POST /flows/search&#x60; : search flows given multiple criterias.   - &#x60;GET /flows/{id}&#x60; : download a flow based on its id.   - &#x60;POST /webhooks&#x60; : subscribe to a channel of event   # Authentication:    - Relies on OAuth2 protocol     - Each endpoint must be called with an access token (Bearer)   - This token is retrieved by a call to an authentication endpoint        # Compatibility:   This version introduces braking changes, impact is mostly limited to:     - the e-reporting flow types sent to DFH, due to the split between 10.1 sales &amp; purchases reports  # History:   - &#x60;1.0.0&#x60; : First release   - &#x60;1.0.1&#x60; : Fixes following 2025/04/15 SG5 plenary meeting     - Remove AcknowledgementXXX enumerates from FlowType     - Acknowledgement is now based upon details (level, item, reason)     - Add the attachment number in the flow information     - Add query parameters docType &amp; docIndex to aim a specific download     - Change pagination method, from cursors to offsets   - &#x60;1.0.2&#x60; : Fixes following 2025/05/06 SG5 plenary meeting     - FlowId &amp; TrackingId as not only UUID for more flexibility     - Add sha256 fingerprint to allow integrity check     - Add trackingId as a filter criteria and in the Flow object     - Add full FlowInfo object + submission date in POST response     - Add comments   - &#x60;1.1.0&#x60; : Fixes following 2025/05/20 SG5 meeting     - Get operation: allows also to return the flow data when docType is set to Metadata     - Search operation: flowId is no longer a criteria, prefer too use the Get by Id operation     - Remove any reference to any attached document to the flow     - Refactor FullFlowInfo schema     - FlowType update (FRR 10.*) for reporting     - AcknowledgementDetail update to add a message and a code     - offset removal, do pagination using updatedAfter     - remove 206 status code     - Add StateInvoice &amp; associated LC in FlowType enum     - Add extensible reason codes related to Life cycle errors     - Add ProcessingRule to the flow object &amp; criteria     - Add webhooks callback contents   - &#x60;1.2.0&#x60; :      - Webhook management, create, update, list, delete, get     - Add new flow types: B2G, B2GInt, B2GOutOfScope     - Add new client credentials OAuth2 workflow     - Optimized FlowInfo/FullFlowInfo/Flow schemas     - Add name in Flow schema     - Add OAuth2 securityScheme     - Add Header parameter Organization-Id to ease delegation   - &#x60;1.3.0&#x60; :     - Increase NotOnlyUuid to 64 characters     - Update Webhook configuration:       - remove processingRule from Metadata       - remove any required metadata field (metadat can be empty)       - simplify configuration (remove headers, auth &amp; signature block)       - enrich URL path flexibility     - Added missing required for : processingRule &amp; flowProfile in Flow schema in responses     - Add base path and service name as variables in server URL     - Remove StateInvoice flow type     - Add new flowtypes related to e-reporting flows sent to DFH       - StateCustomerInvoice       - StateSupplierInvoice       - StateTransactionReport       - StateTransactionReportLC       - StatePaymentReport       - StatePaymentReportLC     - Use a cursor-based pagination, more efficient than using just dates       - cursor in request       - nextCursor in response     - Add Undefined values for ProfileType, FlowType &amp; ProcessingRule       - These 3 properties may not be defined in Pending &amp; Error states   - &#x60;1.4.0&#x60; : Fixes following 2026/10/02 SG5 meeting     - Fix typographic error on EmptyAttachment enum     - Add BInt2G processing rule     - E-reporting : update flowtype list        - Remove flow types :          - StateTransactionReport         - StateTransactionReportLC       - Replace with new flow types :          - StateCustomerTransactionReport         - StateCustomerTransactionReportLC         - StateSupplierTransactionReport         - StateSupplierTransactionReportLC     - Add Custom flow syntax for non-standard formats     - Add version endpoint 
-    """,  # noqa: E501
+    long_description=(Path(__file__).parent / "README.md").read_text(encoding="utf-8"),
     package_data={"neotimo_xpz12013_flow": ["py.typed"]},
 )

@@ -86,4 +86,7 @@ Invoke-Generate "python" $directorySpec "$outDir/python/directory" "$configDir/p
 Invoke-Generate "java" $flowSpec      "$outDir/java/flow"      "$configDir/java.json" "groupId=fr.neotimo,artifactId=xpz12013-flow,artifactVersion=$Version,invokerPackage=fr.neotimo.xpz12013.flow,apiPackage=fr.neotimo.xpz12013.flow.api,modelPackage=fr.neotimo.xpz12013.flow.model"
 Invoke-Generate "java" $directorySpec "$outDir/java/directory" "$configDir/java.json" "groupId=fr.neotimo,artifactId=xpz12013-directory,artifactVersion=$Version,invokerPackage=fr.neotimo.xpz12013.directory,apiPackage=fr.neotimo.xpz12013.directory.api,modelPackage=fr.neotimo.xpz12013.directory.model"
 
+python (Join-Path $PSScriptRoot "patch-client-metadata.py") $outDir
+if ($LASTEXITCODE -ne 0) { throw "patch-client-metadata.py a echoue ($LASTEXITCODE)" }
+
 Write-Host "OK  Clients generes dans clients/ (TypeScript, Python, Java)."

@@ -1,8 +1,9 @@
 name: Publish clients
 
 # Publie les clients générés (TypeScript → npm, Python → PyPI, Java → GitHub Packages).
-# Déclenché manuellement, ou sur un tag clients-v*. Chaque job nécessite le secret de son
-# registre ; sans lui, le job échoue (volontaire — à lancer quand les jetons sont posés).
+# Déclenché manuellement, ou sur un tag clients-v*. Aucun jeton à poser : npm et PyPI reconnaissent
+# ce workflow (Trusted Publishing), GitHub Packages utilise GITHUB_TOKEN. Cf. docs/PUBLISHING.md, §5 :
+# les règles côté npm et PyPI portent le nom de ce fichier, ne pas le renommer sans les modifier.
 
 on:
   workflow_dispatch:
@@ -17,13 +18,15 @@ on:
 
 permissions:
   contents: read
-  packages: write   # Maven → GitHub Packages
 
 jobs:
   npm:
     name: npm (${{ matrix.service }})
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'npm' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # Trusted Publishing
     strategy:
       matrix:
         service: [ flow, directory ]
@@ -31,20 +34,22 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'   # npm 11.5.1 au minimum pour Trusted Publishing
           registry-url: 'https://registry.npmjs.org'
       - name: Publish to npm
         working-directory: clients/typescript/${{ matrix.service }}
         run: |
           npm install
           npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   pypi:
     name: PyPI (${{ matrix.service }})
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'pypi' }}
     runs-on: ubuntu-latest
+    environment: pypi-${{ matrix.service }}   # distingue les deux règles PyPI
+    permissions:
+      contents: read
+      id-token: write   # Trusted Publishing
     strategy:
       matrix:
         service: [ flow, directory ]
@@ -53,20 +58,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build & upload to PyPI
+      - name: Build
         working-directory: clients/python/${{ matrix.service }}
         run: |
-          python -m pip install --upgrade build twine
+          python -m pip install --upgrade build
           python -m build
-          twine upload dist/*
-        env:
-          TWINE_USERNAME: __token__
-          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: clients/python/${{ matrix.service }}/dist/
 
   maven:
     name: Maven → GitHub Packages (${{ matrix.service }})
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'maven' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write   # GitHub Packages
     strategy:
       matrix:
         service: [ flow, directory ]

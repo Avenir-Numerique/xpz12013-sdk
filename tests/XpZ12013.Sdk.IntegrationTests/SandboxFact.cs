@@ -12,23 +12,33 @@ public sealed class SandboxFactAttribute : FactAttribute
     public SandboxFactAttribute()
     {
         if (!SandboxConfig.IsConfigured)
-            Skip = "Sandbox non configuré — définir XPZ_FLOW_URL, XPZ_DIRECTORY_URL, XPZ_CLIENT_ID, XPZ_CLIENT_SECRET, XPZ_TOKEN_URL.";
+            Skip = "Sandbox non configuré — définir XPZ_API_KEY (Neotimo), ou XPZ_FLOW_URL, XPZ_DIRECTORY_URL, XPZ_CLIENT_ID, XPZ_CLIENT_SECRET, XPZ_TOKEN_URL.";
     }
 }
 
-/// <summary>Reads the sandbox connection settings from environment variables.</summary>
+/// <summary>
+/// Reads the sandbox connection settings from environment variables: either a Neotimo sandbox key
+/// alone, or the URLs and OAuth2 credentials of any platform.
+/// </summary>
 public static class SandboxConfig
 {
-    public static string? FlowUrl => Environment.GetEnvironmentVariable("XPZ_FLOW_URL");
-    public static string? DirectoryUrl => Environment.GetEnvironmentVariable("XPZ_DIRECTORY_URL");
-    public static string? ClientId => Environment.GetEnvironmentVariable("XPZ_CLIENT_ID");
-    public static string? ClientSecret => Environment.GetEnvironmentVariable("XPZ_CLIENT_SECRET");
-    public static string? TokenUrl => Environment.GetEnvironmentVariable("XPZ_TOKEN_URL");
+    private const string NeotimoUrl = "https://api.neotimo.com";
+
+    public static string? ApiKey => Read("XPZ_API_KEY");
+    public static bool UseApiKey => ApiKey is not null;
+
+    public static string? FlowUrl => Read("XPZ_FLOW_URL") ?? (UseApiKey ? $"{NeotimoUrl}/flow-service" : null);
+    public static string? DirectoryUrl => Read("XPZ_DIRECTORY_URL") ?? (UseApiKey ? $"{NeotimoUrl}/directory-service" : null);
+    public static string? ClientId => Read("XPZ_CLIENT_ID");
+    public static string? ClientSecret => Read("XPZ_CLIENT_SECRET");
+    public static string? TokenUrl => Read("XPZ_TOKEN_URL");
 
     public static bool IsConfigured =>
-        !string.IsNullOrWhiteSpace(FlowUrl) &&
-        !string.IsNullOrWhiteSpace(DirectoryUrl) &&
-        !string.IsNullOrWhiteSpace(ClientId) &&
-        !string.IsNullOrWhiteSpace(ClientSecret) &&
-        !string.IsNullOrWhiteSpace(TokenUrl);
+        UseApiKey ||
+        (FlowUrl is not null && DirectoryUrl is not null &&
+         ClientId is not null && ClientSecret is not null && TokenUrl is not null);
+
+    // An undefined GitHub secret reaches the job as an empty variable.
+    private static string? Read(string name) =>
+        Environment.GetEnvironmentVariable(name) is { } value && !string.IsNullOrWhiteSpace(value) ? value.Trim() : null;
 }
