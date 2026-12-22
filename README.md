@@ -122,7 +122,7 @@ la norme (dossier [`/spec`](./spec)). Voir la feuille de route.
 spec/        Contrats OpenAPI AFNOR (source de génération multi-langue)
 dotnet/      SDK C# fait main : XpZ12013.Sdk (cœur) + XpZ12013.Sdk.DependencyInjection
 examples/    Exemples exécutables
-tests/       Tests unitaires (xUnit)
+tests/       Tests unitaires (xUnit) et tests du client Java (JUnit)
 clients/     Clients générés (Java / TS / Python) — à venir
 ```
 

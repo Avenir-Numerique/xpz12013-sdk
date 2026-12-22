@@ -18,6 +18,14 @@ Les **tests d'intégration** (`tests/XpZ12013.Sdk.IntegrationTests`) ne s'exécu
 variables d'environnement du sandbox sont définies (`XPZ_FLOW_URL`, `XPZ_DIRECTORY_URL`,
 `XPZ_CLIENT_ID`, `XPZ_CLIENT_SECRET`, `XPZ_TOKEN_URL`) ; sinon ils sont ignorés.
 
+Les **tests du client Java** (`tests/java-flow`, JDK 11+ et Maven) s'exécutent contre le client
+installé localement. Ils sont hors de `clients/`, que la génération efface et recrée :
+
+```bash
+mvn -f clients/java/flow install -DskipTests
+mvn -f tests/java-flow test
+```
+
 ## Règles
 
 - **Conventional Commits** (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`).

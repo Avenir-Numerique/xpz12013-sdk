@@ -13,3 +13,6 @@ artifacts/
 ## Local secrets
 appsettings.local.json
 *.local.json
+
+# Maven
+/tests/java-flow/target/
