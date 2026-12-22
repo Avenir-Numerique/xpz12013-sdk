@@ -5,7 +5,7 @@ norme (dans [`/spec`](../spec)) via [OpenAPI Generator](https://openapi-generato
 ([`/dotnet`](../dotnet)) reste l'implémentation de référence faite main ; ces clients couvrent le
 reste de l'écosystème e-invoicing.
 
-> **Statut : généré.** Les clients sont produits depuis les swaggers v1.2.0 de `/spec` et committés.
+> **Statut : généré.** Les clients sont produits depuis les swaggers v1.4.0 de `/spec` et committés.
 > La CI régénère et vérifie l'absence de dérive à chaque modification de `/spec` ou de la config.
 
 ## Générer en local
@@ -14,12 +14,12 @@ Prérequis : **Node.js** (pour `npx`) et un **JRE** (OpenAPI Generator tourne su
 
 ```bash
 # Linux / macOS / WSL
-bash scripts/generate-clients.sh 1.2.0
+bash scripts/generate-clients.sh 1.4.0
 ```
 
 ```powershell
 # Windows
-pwsh scripts/generate-clients.ps1 -Version 1.2.0
+pwsh scripts/generate-clients.ps1 -Version 1.4.0
 ```
 
 La version d'OpenAPI Generator est épinglée dans [`openapitools.json`](../openapitools.json) pour une

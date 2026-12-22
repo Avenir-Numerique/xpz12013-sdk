@@ -29,6 +29,8 @@ docs/SearchFlowContent.md
 docs/SearchFlowFilters.md
 docs/SearchFlowParams.md
 docs/SupervisorApi.md
+docs/Version.md
+docs/VersionApi.md
 docs/Webhook.md
 docs/WebhookApi.md
 docs/WebhookIdParam.md
@@ -53,6 +55,7 @@ src/main/java/fr/neotimo/xpz12013/flow/ServerConfiguration.java
 src/main/java/fr/neotimo/xpz12013/flow/ServerVariable.java
 src/main/java/fr/neotimo/xpz12013/flow/api/FlowApi.java
 src/main/java/fr/neotimo/xpz12013/flow/api/SupervisorApi.java
+src/main/java/fr/neotimo/xpz12013/flow/api/VersionApi.java
 src/main/java/fr/neotimo/xpz12013/flow/api/WebhookApi.java
 src/main/java/fr/neotimo/xpz12013/flow/model/AbstractOpenApiSchema.java
 src/main/java/fr/neotimo/xpz12013/flow/model/Acknowledgement.java
@@ -76,11 +79,13 @@ src/main/java/fr/neotimo/xpz12013/flow/model/ReasonCodeEnum.java
 src/main/java/fr/neotimo/xpz12013/flow/model/SearchFlowContent.java
 src/main/java/fr/neotimo/xpz12013/flow/model/SearchFlowFilters.java
 src/main/java/fr/neotimo/xpz12013/flow/model/SearchFlowParams.java
+src/main/java/fr/neotimo/xpz12013/flow/model/Version.java
 src/main/java/fr/neotimo/xpz12013/flow/model/Webhook.java
 src/main/java/fr/neotimo/xpz12013/flow/model/WebhookIdParam.java
 src/main/java/fr/neotimo/xpz12013/flow/model/WebhookParams.java
 src/test/java/fr/neotimo/xpz12013/flow/api/FlowApiTest.java
 src/test/java/fr/neotimo/xpz12013/flow/api/SupervisorApiTest.java
+src/test/java/fr/neotimo/xpz12013/flow/api/VersionApiTest.java
 src/test/java/fr/neotimo/xpz12013/flow/api/WebhookApiTest.java
 src/test/java/fr/neotimo/xpz12013/flow/model/AcknowledgementDetailTest.java
 src/test/java/fr/neotimo/xpz12013/flow/model/AcknowledgementTest.java
@@ -103,6 +108,7 @@ src/test/java/fr/neotimo/xpz12013/flow/model/ReasonCodeEnumTest.java
 src/test/java/fr/neotimo/xpz12013/flow/model/SearchFlowContentTest.java
 src/test/java/fr/neotimo/xpz12013/flow/model/SearchFlowFiltersTest.java
 src/test/java/fr/neotimo/xpz12013/flow/model/SearchFlowParamsTest.java
+src/test/java/fr/neotimo/xpz12013/flow/model/VersionTest.java
 src/test/java/fr/neotimo/xpz12013/flow/model/WebhookIdParamTest.java
 src/test/java/fr/neotimo/xpz12013/flow/model/WebhookParamsTest.java
 src/test/java/fr/neotimo/xpz12013/flow/model/WebhookTest.java

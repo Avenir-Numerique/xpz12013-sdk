@@ -15,5 +15,7 @@
 
 * `FRR` (value: `"FRR"`)
 
+* `CUSTOM` (value: `"Custom"`)
+
 
 

@@ -2,9 +2,9 @@
 /* eslint-disable */
 /**
  * AFNOR Flow Service
- * The __Flow Service API__ allows to:   - Upload a flow.   - Retrieve information related to a set of flows.   - Download a flow given its identifier  The resources of the API are :   - `/flows` : with creation and retrieval methods.   - `/flows/webhooks` : creation, update, delete, list  Worflow example:   - `POST /flows` : provide the flow information & content   - `POST /flows/search` : retrieve flows given multiple criterias.   - `GET /flows/{id}` : download a flow based on its id.   - `POST /flows/webhooks` : subscribe to a channel of event   History:   - `1.0.0` : First release   - `1.0.1` : Fixes following 2025/04/15 SG5 plenary meeting     - Remove AcknowledgementXXX enumerates from FlowType     - Acknowledgement is now based upon details (level, item, reason)     - Add the attachment number in the flow information     - Add query parameters docType & docIndex to aim a specific download     - Change pagination method, from cursors to offsets   - `1.0.2` : Fixes following 2025/05/06 SG5 plenary meeting     - FlowId & TrackingId as not only UUID for more flexibility     - Add sha256 fingerprint to allow integrity check     - Add trackingId as a filter criteria and in the Flow object     - Add full FlowInfo object + submission date in POST response     - Add comments   - `1.1.0` : Fixes following 2025/05/20 SG5 meeting     - Get operation: allows also to return the flow data when docType is set to Metadata     - Search operation: flowId is no longer a criteria, prefer too use the Get by Id operation     - Remove any reference to any attached document to the flow     - Refactor FullFlowInfo schema     - FlowType update (FRR 10.*) for reporting     - AcknowledgementDetail update to add a message and a code     - offset removal, do pagination using updatedAfter     - remove 206 status code     - Add StateInvoice & associated LC in FlowType enum     - Add extensible reason codes related to Life cycle errors     - Add ProcessingRule to the flow object & criteria     - Add webhooks callback contents   - `1.2.0` :      - Webhook management, create, update, list, delete, get     - Add new flow types: B2G, B2GInt, B2GOutOfScope     - Add new client credentials OAuth2 workflow     - Optimized FlowInfo/FullFlowInfo/Flow schemas     - Add name in Flow schema     - Add OAuth2 securityScheme     - Add Header parameter Organization-Id to ease delegation   - `1.3.0` :     - Increase NotOnlyUuid to 64 characters     - Update Webhook configuration:       - remove processingRule from Metadata       - remove any required metadata field (metadat can be empty)       - simplify configuration (remove headers, auth & signature block)       - enrich URL path flexibility     - Added missing required for : processingRule & flowProfile in Flow schema in responses     - Add base path and service name as variables in server URL     - Remove StateInvoice flow type     - Add new flowtypes related to e-reporting flows sent to DFH       - StateCustomerInvoice       - StateSupplierInvoice       - StateTransactionReport       - StateTransactionReportLC       - StatePaymentReport       - StatePaymentReportLC     - Use a cursor-based pagination, more efficient than using just dates       - cursor in request       - nextCursor in response     - Add Undefined values for ProfileType, FlowType & ProcessingRule       - These 3 properties may not be defined in Pending & Error states 
+ * # The __Flow Service API__ allows to:   - Upload a flow.   - Retrieve information related to a set of flows.   - Download a flow given its identifier  # The resources of the API are :   - `flows` : with creation and retrieval methods.   - `webhooks` : creation, delete, list  # Worflow example:   - `POST /flows` : upload a flow, holding information & content   - `POST /flows/search` : search flows given multiple criterias.   - `GET /flows/{id}` : download a flow based on its id.   - `POST /webhooks` : subscribe to a channel of event   # Authentication:    - Relies on OAuth2 protocol     - Each endpoint must be called with an access token (Bearer)   - This token is retrieved by a call to an authentication endpoint        # Compatibility:   This version introduces braking changes, impact is mostly limited to:     - the e-reporting flow types sent to DFH, due to the split between 10.1 sales & purchases reports  # History:   - `1.0.0` : First release   - `1.0.1` : Fixes following 2025/04/15 SG5 plenary meeting     - Remove AcknowledgementXXX enumerates from FlowType     - Acknowledgement is now based upon details (level, item, reason)     - Add the attachment number in the flow information     - Add query parameters docType & docIndex to aim a specific download     - Change pagination method, from cursors to offsets   - `1.0.2` : Fixes following 2025/05/06 SG5 plenary meeting     - FlowId & TrackingId as not only UUID for more flexibility     - Add sha256 fingerprint to allow integrity check     - Add trackingId as a filter criteria and in the Flow object     - Add full FlowInfo object + submission date in POST response     - Add comments   - `1.1.0` : Fixes following 2025/05/20 SG5 meeting     - Get operation: allows also to return the flow data when docType is set to Metadata     - Search operation: flowId is no longer a criteria, prefer too use the Get by Id operation     - Remove any reference to any attached document to the flow     - Refactor FullFlowInfo schema     - FlowType update (FRR 10.*) for reporting     - AcknowledgementDetail update to add a message and a code     - offset removal, do pagination using updatedAfter     - remove 206 status code     - Add StateInvoice & associated LC in FlowType enum     - Add extensible reason codes related to Life cycle errors     - Add ProcessingRule to the flow object & criteria     - Add webhooks callback contents   - `1.2.0` :      - Webhook management, create, update, list, delete, get     - Add new flow types: B2G, B2GInt, B2GOutOfScope     - Add new client credentials OAuth2 workflow     - Optimized FlowInfo/FullFlowInfo/Flow schemas     - Add name in Flow schema     - Add OAuth2 securityScheme     - Add Header parameter Organization-Id to ease delegation   - `1.3.0` :     - Increase NotOnlyUuid to 64 characters     - Update Webhook configuration:       - remove processingRule from Metadata       - remove any required metadata field (metadat can be empty)       - simplify configuration (remove headers, auth & signature block)       - enrich URL path flexibility     - Added missing required for : processingRule & flowProfile in Flow schema in responses     - Add base path and service name as variables in server URL     - Remove StateInvoice flow type     - Add new flowtypes related to e-reporting flows sent to DFH       - StateCustomerInvoice       - StateSupplierInvoice       - StateTransactionReport       - StateTransactionReportLC       - StatePaymentReport       - StatePaymentReportLC     - Use a cursor-based pagination, more efficient than using just dates       - cursor in request       - nextCursor in response     - Add Undefined values for ProfileType, FlowType & ProcessingRule       - These 3 properties may not be defined in Pending & Error states   - `1.4.0` : Fixes following 2026/10/02 SG5 meeting     - Fix typographic error on EmptyAttachment enum     - Add BInt2G processing rule     - E-reporting : update flowtype list        - Remove flow types :          - StateTransactionReport         - StateTransactionReportLC       - Replace with new flow types :          - StateCustomerTransactionReport         - StateCustomerTransactionReportLC         - StateSupplierTransactionReport         - StateSupplierTransactionReportLC     - Add Custom flow syntax for non-standard formats     - Add version endpoint 
  *
- * The version of the OpenAPI document: 1.3.0
+ * The version of the OpenAPI document: 1.4.0
  * Contact: sg5@afnor.org
  *
  * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
@@ -14,26 +14,30 @@
 
 
 /**
- * - `EmptyAttachement`      : One or more attachments are empty. (ie IRR_VID_PJ)
- * - `AttachmentTypeError`   : The type and/or extension of one or more attachments is not compliant. (ie IRR_EXT_DOC)
- * - `EmptyFlow`             : The binary flow is empty. (ie IRR_VID_F)
- * - `OtherTechnicalError`   : Other technical error. (ie AUTRE)
- * - `InvalidSchema`         : Invalid XML schema. (ie IRR_SYNTAX)
- * - `FileSizeExceeded`      : File size limit reached. (ie IRR_TAILLE_F)
- * - `FlowTypeError`         : The flow type and/or extension are not compliant. (ie IRR_TYPE_F)
- * - `AlreadyExistingFlow`   : The flow has already been sent and received. (ie N/A)
- * - `VirusFound`            : Presence of a virus. (ie IRR_ANTIVIRUS)
- * - `ChecksumMismatch`      : Checksum provided is different from computed one
- * - `InvoiceLCInvalidStatus`: One or more statuses are inconsistent
- * - `InvoiceLCStatusError`  : One or more statuses are incorrect or not allowed
- * - `InvoiceLCRuleError`    : One or more rules are not matched
- * - `InvoiceLCAccessDenied` : One of the request is not authorized and requests permissions
- * - `InvoiceLCAmountError`  : One or more amounts are not consistent in regards to the VAT
+ * The list of reason codes / AFNOR codes / Descr.
  * 
+ *     | API Enumerate         | AFNOR / PPF      | Description                                                   |
+ *     |-----------------------|------------------|---------------------------------------------------------------|
+ *     | EmptyAttachment       | IRR_VID_PJ       | One or more attachments are empty                             |
+ *     | AttachmentTypeError   | IRR_EXT_DOC      | The type or extension of one of attachments is not compliant  |
+ *     | EmptyFlow             | IRR_VID_F        | The binary flow is empty                                      |
+ *     | OtherTechnicalError   | AUTRE            | Other technical error                                         |
+ *     | InvalidSchema         | IRR_SYNTAX       | Invalid XML schema                                            |
+ *     | FileSizeExceeded      | IRR_TAILLE_F     | File size limit reached.                                      |
+ *     | FlowTypeError         | IRR_TYPE_F       | The flow type and/or extension are not compliant              |
+ *     | AlreadyExistingFlow   |    N/A           | The flow has already been sent and received                   |
+ *     | VirusFound            | IRR_ANTIVIRUS    | Presence of a virus                                           |
+ *     | ChecksumMismatch      |    N/A           | Checksum provided is different from computed one              |
+ *     | InvoiceLCInvalidStatus| REJ_INC          | One or more statuses are inconsistent                         |
+ *     | InvoiceLCStatusError  | REJ_INEX         | One or more statuses are incorrect or not allowed             |
+ *     | InvoiceLCRuleError    | REJ_RG           | One or more rules are not matched                             |
+ *     | InvoiceLCAccessDenied | REJ_HAB          | One of the request is not authorized and requests permissions |
+ *     | InvoiceLCAmountError  | REJ_ENCAISSEMENT | One or more amounts are not consistent in regards to the VAT  |
+ *     |-----------------------|------------------|---------------------------------------------------------------|
  * @export
  */
 export const ReasonCodeEnum = {
-    EmptyAttachement: 'EmptyAttachement',
+    EmptyAttachment: 'EmptyAttachment',
     AttachmentTypeError: 'AttachmentTypeError',
     EmptyFlow: 'EmptyFlow',
     OtherTechnicalError: 'OtherTechnicalError',

@@ -5,6 +5,7 @@ README.md
 package.json
 src/apis/FlowApi.ts
 src/apis/SupervisorApi.ts
+src/apis/VersionApi.ts
 src/apis/WebhookApi.ts
 src/apis/index.ts
 src/index.ts
@@ -29,6 +30,7 @@ src/models/ReasonCodeEnum.ts
 src/models/SearchFlowContent.ts
 src/models/SearchFlowFilters.ts
 src/models/SearchFlowParams.ts
+src/models/Version.ts
 src/models/Webhook.ts
 src/models/WebhookIdParam.ts
 src/models/WebhookParams.ts

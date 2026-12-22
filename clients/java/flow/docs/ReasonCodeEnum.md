@@ -5,7 +5,7 @@
 ## Enum
 
 
-* `EMPTY_ATTACHEMENT` (value: `"EmptyAttachement"`)
+* `EMPTY_ATTACHMENT` (value: `"EmptyAttachment"`)
 
 * `ATTACHMENT_TYPE_ERROR` (value: `"AttachmentTypeError"`)
 

@@ -33,15 +33,23 @@
 
 * `STATE_SUPPLIER_INVOICE` (value: `"StateSupplierInvoice"`)
 
-* `STATE_TRANSACTION_REPORT` (value: `"StateTransactionReport"`)
+* `STATE_CUSTOMER_TRANSACTION_REPORT` (value: `"StateCustomerTransactionReport"`)
 
-* `STATE_TRANSACTION_REPORT_LC` (value: `"StateTransactionReportLC"`)
+* `STATE_CUSTOMER_TRANSACTION_REPORT_LC` (value: `"StateCustomerTransactionReportLC"`)
+
+* `STATE_SUPPLIER_TRANSACTION_REPORT` (value: `"StateSupplierTransactionReport"`)
+
+* `STATE_SUPPLIER_TRANSACTION_REPORT_LC` (value: `"StateSupplierTransactionReportLC"`)
 
 * `STATE_PAYMENT_REPORT` (value: `"StatePaymentReport"`)
 
 * `STATE_PAYMENT_REPORT_LC` (value: `"StatePaymentReportLC"`)
 
 * `UNDEFINED` (value: `"Undefined"`)
+
+* `STATE_TRANSACTION_REPORT` (value: `"StateTransactionReport"`)
+
+* `STATE_TRANSACTION_REPORT_LC` (value: `"StateTransactionReportLC"`)
 
 
 

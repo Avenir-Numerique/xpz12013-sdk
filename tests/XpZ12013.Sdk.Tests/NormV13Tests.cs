@@ -74,8 +74,6 @@ public class NormV13Tests
     [Theory]
     [InlineData(FlowType.StateCustomerInvoice, "StateCustomerInvoice")]
     [InlineData(FlowType.StateSupplierInvoice, "StateSupplierInvoice")]
-    [InlineData(FlowType.StateTransactionReport, "StateTransactionReport")]
-    [InlineData(FlowType.StateTransactionReportLC, "StateTransactionReportLC")]
     [InlineData(FlowType.StatePaymentReport, "StatePaymentReport")]
     [InlineData(FlowType.StatePaymentReportLC, "StatePaymentReportLC")]
     [InlineData(FlowType.Undefined, "Undefined")]

@@ -15,7 +15,10 @@ public enum FlowSyntax
     [JsonEnumValue("Factur-X")]
     FacturX,
     CDAR,
-    FRR
+    FRR,
+
+    /// <summary>Non-standard format (flow F3 and others, norm v1.4.0).</summary>
+    Custom
 }
 
 /// <summary>Profile of a flow.</summary>
@@ -55,10 +58,12 @@ public enum FlowType
     /// <summary>Reporting flow 1 sent to DFH related to a SupplierInvoice (self-billing).</summary>
     StateSupplierInvoice,
 
-    /// <summary>Transaction e-reporting flow 10.1 or 10.3 sent to the DFH.</summary>
+    /// <summary>Transaction e-reporting flow 10.1 or 10.3 sent to the DFH (norm v1.3.0 platforms only).</summary>
+    [Obsolete("Removed in norm v1.4.0: use StateCustomerTransactionReport or StateSupplierTransactionReport. Kept to read flows from v1.3.0 platforms.")]
     StateTransactionReport,
 
-    /// <summary>Lifecycle for a StateTransactionReport flow.</summary>
+    /// <summary>Lifecycle for a StateTransactionReport flow (norm v1.3.0 platforms only).</summary>
+    [Obsolete("Removed in norm v1.4.0: use StateCustomerTransactionReportLC or StateSupplierTransactionReportLC. Kept to read flows from v1.3.0 platforms.")]
     StateTransactionReportLC,
 
     /// <summary>Payment e-reporting flow 10.2 or 10.4 sent to DFH.</summary>
@@ -68,7 +73,21 @@ public enum FlowType
     StatePaymentReportLC,
 
     /// <summary>Not yet defined (Pending state) or unable to define (Error state).</summary>
-    Undefined
+    Undefined,
+
+    // Norm v1.4.0 values are appended so that the numeric values above stay stable.
+
+    /// <summary>Transaction e-reporting flow 10.1 (B2B sales) or 10.3 sent to the DFH.</summary>
+    StateCustomerTransactionReport,
+
+    /// <summary>Lifecycle for a StateCustomerTransactionReport flow.</summary>
+    StateCustomerTransactionReportLC,
+
+    /// <summary>Transaction e-reporting flow 10.1 (B2B purchases) sent to the DFH.</summary>
+    StateSupplierTransactionReport,
+
+    /// <summary>Lifecycle for a StateSupplierTransactionReport flow.</summary>
+    StateSupplierTransactionReportLC
 }
 
 /// <summary>Direction of a flow: In (PDP → OD) or Out (OD → PDP).</summary>
@@ -103,7 +122,14 @@ public enum ProcessingRule
     NotApplicable,
 
     /// <summary>Not yet defined (Pending state) or unable to define (Error state).</summary>
-    Undefined
+    Undefined,
+
+    /// <summary>
+    /// E-invoicing from international companies to the French administration (norm v1.4.0).
+    /// Defined by the norm text (as "Bint2G") but missing from the swagger enum list.
+    /// Reading is case-insensitive.
+    /// </summary>
+    BInt2G
 }
 
 /// <summary>File flavor to download for a flow.</summary>

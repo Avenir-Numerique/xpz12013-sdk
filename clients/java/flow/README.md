@@ -2,26 +2,35 @@
 
 AFNOR Flow Service
 
-- API version: 1.3.0
+- API version: 1.4.0
 
 - Generator version: 7.11.0
 
-The __Flow Service API__ allows to:
+# The __Flow Service API__ allows to:
   - Upload a flow.
   - Retrieve information related to a set of flows.
   - Download a flow given its identifier
 
-The resources of the API are :
-  - `/flows` : with creation and retrieval methods.
-  - `/flows/webhooks` : creation, update, delete, list
+# The resources of the API are :
+  - `flows` : with creation and retrieval methods.
+  - `webhooks` : creation, delete, list
 
-Worflow example:
-  - `POST /flows` : provide the flow information & content
-  - `POST /flows/search` : retrieve flows given multiple criterias.
+# Worflow example:
+  - `POST /flows` : upload a flow, holding information & content
+  - `POST /flows/search` : search flows given multiple criterias.
   - `GET /flows/{id}` : download a flow based on its id.
-  - `POST /flows/webhooks` : subscribe to a channel of event
+  - `POST /webhooks` : subscribe to a channel of event
  
-History:
+# Authentication: 
+  - Relies on OAuth2 protocol  
+  - Each endpoint must be called with an access token (Bearer)
+  - This token is retrieved by a call to an authentication endpoint      
+
+# Compatibility:
+  This version introduces braking changes, impact is mostly limited to:
+    - the e-reporting flow types sent to DFH, due to the split between 10.1 sales & purchases reports
+
+# History:
   - `1.0.0` : First release
   - `1.0.1` : Fixes following 2025/04/15 SG5 plenary meeting
     - Remove AcknowledgementXXX enumerates from FlowType
@@ -78,6 +87,20 @@ History:
       - nextCursor in response
     - Add Undefined values for ProfileType, FlowType & ProcessingRule
       - These 3 properties may not be defined in Pending & Error states
+  - `1.4.0` : Fixes following 2026/10/02 SG5 meeting
+    - Fix typographic error on EmptyAttachment enum
+    - Add BInt2G processing rule
+    - E-reporting : update flowtype list 
+      - Remove flow types : 
+        - StateTransactionReport
+        - StateTransactionReportLC
+      - Replace with new flow types : 
+        - StateCustomerTransactionReport
+        - StateCustomerTransactionReportLC
+        - StateSupplierTransactionReport
+        - StateSupplierTransactionReportLC
+    - Add Custom flow syntax for non-standard formats
+    - Add version endpoint
 
 
 
@@ -114,7 +137,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>fr.neotimo</groupId>
   <artifactId>xpz12013-flow</artifactId>
-  <version>1.3.0</version>
+  <version>1.4.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -124,7 +147,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "fr.neotimo:xpz12013-flow:1.3.0"
+compile "fr.neotimo:xpz12013-flow:1.4.0"
 ```
 
 ### Others
@@ -137,7 +160,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/xpz12013-flow-1.3.0.jar`
+- `target/xpz12013-flow-1.4.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -190,6 +213,8 @@ Class | Method | HTTP request | Description
 *FlowApi* | [**searchFlowsWithHttpInfo**](docs/FlowApi.md#searchFlowsWithHttpInfo) | **POST** /v1/flows/search | Select flows upon criteria
 *SupervisorApi* | [**getHealth**](docs/SupervisorApi.md#getHealth) | **GET** /v1/healthcheck | Check whether the API service is up and running.
 *SupervisorApi* | [**getHealthWithHttpInfo**](docs/SupervisorApi.md#getHealthWithHttpInfo) | **GET** /v1/healthcheck | Check whether the API service is up and running.
+*VersionApi* | [**v1VersionsGet**](docs/VersionApi.md#v1VersionsGet) | **GET** /v1/versions | Get API &amp; Build versions
+*VersionApi* | [**v1VersionsGetWithHttpInfo**](docs/VersionApi.md#v1VersionsGetWithHttpInfo) | **GET** /v1/versions | Get API &amp; Build versions
 *WebhookApi* | [**createWebhook**](docs/WebhookApi.md#createWebhook) | **POST** /v1/webhooks | Subscribe to a webhook
 *WebhookApi* | [**createWebhookWithHttpInfo**](docs/WebhookApi.md#createWebhookWithHttpInfo) | **POST** /v1/webhooks | Subscribe to a webhook
 *WebhookApi* | [**deleteWebhook**](docs/WebhookApi.md#deleteWebhook) | **DELETE** /v1/webhooks/{webhookUid} | Unsubscribe to a webhook
@@ -221,6 +246,7 @@ Class | Method | HTTP request | Description
  - [SearchFlowContent](docs/SearchFlowContent.md)
  - [SearchFlowFilters](docs/SearchFlowFilters.md)
  - [SearchFlowParams](docs/SearchFlowParams.md)
+ - [Version](docs/Version.md)
  - [Webhook](docs/Webhook.md)
  - [WebhookIdParam](docs/WebhookIdParam.md)
  - [WebhookParams](docs/WebhookParams.md)

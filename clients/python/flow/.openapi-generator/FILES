@@ -27,6 +27,8 @@ docs/SearchFlowContent.md
 docs/SearchFlowFilters.md
 docs/SearchFlowParams.md
 docs/SupervisorApi.md
+docs/Version.md
+docs/VersionApi.md
 docs/Webhook.md
 docs/WebhookApi.md
 docs/WebhookIdParam.md
@@ -36,6 +38,7 @@ neotimo_xpz12013_flow/__init__.py
 neotimo_xpz12013_flow/api/__init__.py
 neotimo_xpz12013_flow/api/flow_api.py
 neotimo_xpz12013_flow/api/supervisor_api.py
+neotimo_xpz12013_flow/api/version_api.py
 neotimo_xpz12013_flow/api/webhook_api.py
 neotimo_xpz12013_flow/api_client.py
 neotimo_xpz12013_flow/api_response.py
@@ -63,6 +66,7 @@ neotimo_xpz12013_flow/models/reason_code_enum.py
 neotimo_xpz12013_flow/models/search_flow_content.py
 neotimo_xpz12013_flow/models/search_flow_filters.py
 neotimo_xpz12013_flow/models/search_flow_params.py
+neotimo_xpz12013_flow/models/version.py
 neotimo_xpz12013_flow/models/webhook.py
 neotimo_xpz12013_flow/models/webhook_id_param.py
 neotimo_xpz12013_flow/models/webhook_params.py
@@ -97,6 +101,8 @@ test/test_search_flow_content.py
 test/test_search_flow_filters.py
 test/test_search_flow_params.py
 test/test_supervisor_api.py
+test/test_version.py
+test/test_version_api.py
 test/test_webhook.py
 test/test_webhook_api.py
 test/test_webhook_id_param.py
