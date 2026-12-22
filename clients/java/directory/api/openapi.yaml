@@ -105,9 +105,10 @@ info:
     \ and facility\n    - Change behavior for nb of returned results (-1 if not managed)\n\
     \    - Remove 204 error codes for search routes\n    - Set default ignore to 0\n\
     \    - Add startWith operator to businessName, name, addressLines and postalCode\n\
-    \    - Match exemple and schema for order (sorting)\n"
+    \    - Match exemple and schema for order (sorting)\n  - `1.4.0` : No changes,\
+    \ identical to version 1.3.0\n"
   title: AFNOR Directory Service
-  version: 1.3.0
+  version: 1.4.0
   x-audience: external-public
   x-api-id: 3230c8a1-f7df-4fa1-8506-24ce034670ce
 externalDocs:

@@ -1,6 +1,6 @@
 # FlowDirection
 
-Direction of the flow:   - `In`:  Incoming flow, from the PDP to the OD   - `Out`: Outgoing flow, from the OD to the PDP 
+Direction of the flow:   - `In`:  Incoming flow, Received by the PDP from another   - `Out`: Outgoing flow, Sent by the PDP to another 
 
 ## Enum
 

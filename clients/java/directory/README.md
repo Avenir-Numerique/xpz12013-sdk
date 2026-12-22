@@ -2,7 +2,7 @@
 
 AFNOR Directory Service
 
-- API version: 1.3.0
+- API version: 1.4.0
 
 - Generator version: 7.11.0
 
@@ -173,6 +173,7 @@ History:
     - Set default ignore to 0
     - Add startWith operator to businessName, name, addressLines and postalCode
     - Match exemple and schema for order (sorting)
+  - `1.4.0` : No changes, identical to version 1.3.0
 
 
 
@@ -209,7 +210,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>fr.neotimo</groupId>
   <artifactId>xpz12013-directory</artifactId>
-  <version>1.3.0</version>
+  <version>1.4.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -219,7 +220,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "fr.neotimo:xpz12013-directory:1.3.0"
+compile "fr.neotimo:xpz12013-directory:1.4.0"
 ```
 
 ### Others
@@ -232,7 +233,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/xpz12013-directory-1.3.0.jar`
+- `target/xpz12013-directory-1.4.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started

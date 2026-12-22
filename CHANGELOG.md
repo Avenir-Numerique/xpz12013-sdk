@@ -2,6 +2,35 @@
 
 Les versions du SDK sont **alignées sur la version de la norme AFNOR XP Z12-013** couverte.
 
+## 1.4.0 — Norme AFNOR XP Z12-013 v1.4.0
+
+Couvre la norme **XP Z12-013 v1.4.0** (publiée le 10/12/2026). Le Directory Service est identique à la
+v1.3.0.
+
+### Dépréciations
+
+- **`FlowType`** : la norme supprime `StateTransactionReport` et `StateTransactionReportLC`. Le SDK les
+  garde, marqués `[Obsolete]` en .NET, pour lire les flux des plateformes en v1.3.0.
+  - *Migration* : utiliser `StateCustomerTransactionReport` (ventes) ou `StateSupplierTransactionReport`
+    (achats), et leurs variantes `LC`.
+
+### Ajouts
+
+- **`FlowType`** : `StateCustomerTransactionReport`, `StateCustomerTransactionReportLC`,
+  `StateSupplierTransactionReport`, `StateSupplierTransactionReportLC`.
+- **`FlowSyntax`** : `Custom`, pour les formats non standards.
+- **`ProcessingRule`** : `BInt2G`, défini par la norme mais absent de l'énumération du swagger.
+- **`GetFlowVersionsAsync`** (`GET /v1/versions`) : version d'API et de build de la plateforme.
+
+### À noter
+
+- La norme corrige le code d'erreur `EmptyAttachement` en `EmptyAttachment`. `ReasonCode` est une chaîne
+  dans le SDK : adaptez vos comparaisons si vous testez cette valeur.
+
+### Clients multi-langues
+
+Les clients Java, TypeScript et Python (`clients/`) sont régénérés depuis les specs v1.4.0.
+
 ## 1.3.0 — Norme AFNOR XP Z12-013 v1.3.0
 
 Couvre la norme **XP Z12-013 v1.3.0** (publiée le 30/06/2026). ⚠️ Cette version introduit des

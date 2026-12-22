@@ -21,6 +21,7 @@ export * from './ReasonCodeEnum';
 export * from './SearchFlowContent';
 export * from './SearchFlowFilters';
 export * from './SearchFlowParams';
+export * from './Version';
 export * from './Webhook';
 export * from './WebhookIdParam';
 export * from './WebhookParams';

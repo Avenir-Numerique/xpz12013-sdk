@@ -4,11 +4,11 @@
 # No-op (exit 0) when the specs are absent — generation is gated on the AFNOR licensing
 # decision (NEOTIMO-1417). Requires Node.js (npx) and a JRE (openapi-generator runs on the JVM).
 #
-# Usage: scripts/generate-clients.sh [version]   (version defaults to 1.3.0)
+# Usage: scripts/generate-clients.sh [version]   (version defaults to 1.4.0)
 
 set -euo pipefail
 
-VERSION="${1:-1.3.0}"
+VERSION="${1:-1.4.0}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SPEC_DIR="$ROOT/spec"
 CONFIG_DIR="$ROOT/clients/generator-config"
@@ -28,10 +28,15 @@ fi
 # `import { string } from './string'`, breaking `npm run build`. We flatten ReasonCode to a plain
 # string (its faithful open form) in throwaway copies fed to the generator — spec/ stays pristine
 # and 1:1 with the norm. This mirrors the .NET NSwag side (An.Platform.Module.XpZ12013).
+#
+# Norm v1.4.0 gaps are patched the same way:
+#   - ProcessingRule: BInt2G is defined by the norm but missing from the swagger enum;
+#   - FlowType: the two values removed in v1.4.0 are kept to read flows from v1.3.0 platforms;
+#   - Version: buildVersion is required but not described -> optional string.
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-flatten_reasoncode() { # <src> <dst>
+prepare_spec() { # <src> <dst>
   python - "$1" "$2" <<'PY'
 import json, sys
 src, dst = sys.argv[1], sys.argv[2]
@@ -40,12 +45,21 @@ schemas = doc.get('components', {}).get('schemas', {})
 rc = schemas.get('ReasonCode')
 if isinstance(rc, dict) and 'oneOf' in rc:
     schemas['ReasonCode'] = {'type': 'string', 'description': rc.get('description', '')}
+for name, values in (('ProcessingRule', ['BInt2G']),
+                     ('FlowType', ['StateTransactionReport', 'StateTransactionReportLC'])):
+    if name in schemas:
+        enum = schemas[name]['enum']
+        enum.extend(v for v in values if v not in enum)
+version = schemas.get('Version')
+if version and 'buildVersion' not in version['properties']:
+    version['properties']['buildVersion'] = {'type': 'string', 'description': 'Build version of the component'}
+    version['required'] = [r for r in version['required'] if r != 'buildVersion']
 json.dump(doc, open(dst, 'w', encoding='utf-8'), ensure_ascii=False)
 PY
 }
 
-flatten_reasoncode "$FLOW_SPEC"      "$WORK/flow-service.json"
-flatten_reasoncode "$DIRECTORY_SPEC" "$WORK/directory-service.json"
+prepare_spec "$FLOW_SPEC"      "$WORK/flow-service.json"
+prepare_spec "$DIRECTORY_SPEC" "$WORK/directory-service.json"
 FLOW_SPEC="$WORK/flow-service.json"
 DIRECTORY_SPEC="$WORK/directory-service.json"
 

@@ -25,5 +25,7 @@
 
 * `UNDEFINED` (value: `"Undefined"`)
 
+* `B_INT2_G` (value: `"BInt2G"`)
+
 
 

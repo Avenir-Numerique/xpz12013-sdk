@@ -2,12 +2,12 @@
   "openapi": "3.0.3",
   "info": {
     "title": "AFNOR Flow Service",
-    "description": "The __Flow Service API__ allows to:\n  - Upload a flow.\n  - Retrieve information related to a set of flows.\n  - Download a flow given its identifier\n\nThe resources of the API are :\n  - `/flows` : with creation and retrieval methods.\n  - `/flows/webhooks` : creation, update, delete, list\n\nWorflow example:\n  - `POST /flows` : provide the flow information & content\n  - `POST /flows/search` : retrieve flows given multiple criterias.\n  - `GET /flows/{id}` : download a flow based on its id.\n  - `POST /flows/webhooks` : subscribe to a channel of event\n \nHistory:\n  - `1.0.0` : First release\n  - `1.0.1` : Fixes following 2025/04/15 SG5 plenary meeting\n    - Remove AcknowledgementXXX enumerates from FlowType\n    - Acknowledgement is now based upon details (level, item, reason)\n    - Add the attachment number in the flow information\n    - Add query parameters docType & docIndex to aim a specific download\n    - Change pagination method, from cursors to offsets\n  - `1.0.2` : Fixes following 2025/05/06 SG5 plenary meeting\n    - FlowId & TrackingId as not only UUID for more flexibility\n    - Add sha256 fingerprint to allow integrity check\n    - Add trackingId as a filter criteria and in the Flow object\n    - Add full FlowInfo object + submission date in POST response\n    - Add comments\n  - `1.1.0` : Fixes following 2025/05/20 SG5 meeting\n    - Get operation: allows also to return the flow data when docType is set to Metadata\n    - Search operation: flowId is no longer a criteria, prefer too use the Get by Id operation\n    - Remove any reference to any attached document to the flow\n    - Refactor FullFlowInfo schema\n    - FlowType update (FRR 10.*) for reporting\n    - AcknowledgementDetail update to add a message and a code\n    - offset removal, do pagination using updatedAfter\n    - remove 206 status code\n    - Add StateInvoice & associated LC in FlowType enum\n    - Add extensible reason codes related to Life cycle errors\n    - Add ProcessingRule to the flow object & criteria\n    - Add webhooks callback contents\n  - `1.2.0` : \n    - Webhook management, create, update, list, delete, get\n    - Add new flow types: B2G, B2GInt, B2GOutOfScope\n    - Add new client credentials OAuth2 workflow\n    - Optimized FlowInfo/FullFlowInfo/Flow schemas\n    - Add name in Flow schema\n    - Add OAuth2 securityScheme\n    - Add Header parameter Organization-Id to ease delegation\n  - `1.3.0` :\n    - Increase NotOnlyUuid to 64 characters\n    - Update Webhook configuration:\n      - remove processingRule from Metadata\n      - remove any required metadata field (metadat can be empty)\n      - simplify configuration (remove headers, auth & signature block)\n      - enrich URL path flexibility\n    - Added missing required for : processingRule & flowProfile in Flow schema in responses\n    - Add base path and service name as variables in server URL\n    - Remove StateInvoice flow type\n    - Add new flowtypes related to e-reporting flows sent to DFH\n      - StateCustomerInvoice\n      - StateSupplierInvoice\n      - StateTransactionReport\n      - StateTransactionReportLC\n      - StatePaymentReport\n      - StatePaymentReportLC\n    - Use a cursor-based pagination, more efficient than using just dates\n      - cursor in request\n      - nextCursor in response\n    - Add Undefined values for ProfileType, FlowType & ProcessingRule\n      - These 3 properties may not be defined in Pending & Error states\n",
+    "description": "# The __Flow Service API__ allows to:\n  - Upload a flow.\n  - Retrieve information related to a set of flows.\n  - Download a flow given its identifier\n\n# The resources of the API are :\n  - `flows` : with creation and retrieval methods.\n  - `webhooks` : creation, delete, list\n\n# Worflow example:\n  - `POST /flows` : upload a flow, holding information & content\n  - `POST /flows/search` : search flows given multiple criterias.\n  - `GET /flows/{id}` : download a flow based on its id.\n  - `POST /webhooks` : subscribe to a channel of event\n \n# Authentication: \n  - Relies on OAuth2 protocol  \n  - Each endpoint must be called with an access token (Bearer)\n  - This token is retrieved by a call to an authentication endpoint      \n\n# Compatibility:\n  This version introduces braking changes, impact is mostly limited to:\n    - the e-reporting flow types sent to DFH, due to the split between 10.1 sales & purchases reports\n\n# History:\n  - `1.0.0` : First release\n  - `1.0.1` : Fixes following 2025/04/15 SG5 plenary meeting\n    - Remove AcknowledgementXXX enumerates from FlowType\n    - Acknowledgement is now based upon details (level, item, reason)\n    - Add the attachment number in the flow information\n    - Add query parameters docType & docIndex to aim a specific download\n    - Change pagination method, from cursors to offsets\n  - `1.0.2` : Fixes following 2025/05/06 SG5 plenary meeting\n    - FlowId & TrackingId as not only UUID for more flexibility\n    - Add sha256 fingerprint to allow integrity check\n    - Add trackingId as a filter criteria and in the Flow object\n    - Add full FlowInfo object + submission date in POST response\n    - Add comments\n  - `1.1.0` : Fixes following 2025/05/20 SG5 meeting\n    - Get operation: allows also to return the flow data when docType is set to Metadata\n    - Search operation: flowId is no longer a criteria, prefer too use the Get by Id operation\n    - Remove any reference to any attached document to the flow\n    - Refactor FullFlowInfo schema\n    - FlowType update (FRR 10.*) for reporting\n    - AcknowledgementDetail update to add a message and a code\n    - offset removal, do pagination using updatedAfter\n    - remove 206 status code\n    - Add StateInvoice & associated LC in FlowType enum\n    - Add extensible reason codes related to Life cycle errors\n    - Add ProcessingRule to the flow object & criteria\n    - Add webhooks callback contents\n  - `1.2.0` : \n    - Webhook management, create, update, list, delete, get\n    - Add new flow types: B2G, B2GInt, B2GOutOfScope\n    - Add new client credentials OAuth2 workflow\n    - Optimized FlowInfo/FullFlowInfo/Flow schemas\n    - Add name in Flow schema\n    - Add OAuth2 securityScheme\n    - Add Header parameter Organization-Id to ease delegation\n  - `1.3.0` :\n    - Increase NotOnlyUuid to 64 characters\n    - Update Webhook configuration:\n      - remove processingRule from Metadata\n      - remove any required metadata field (metadat can be empty)\n      - simplify configuration (remove headers, auth & signature block)\n      - enrich URL path flexibility\n    - Added missing required for : processingRule & flowProfile in Flow schema in responses\n    - Add base path and service name as variables in server URL\n    - Remove StateInvoice flow type\n    - Add new flowtypes related to e-reporting flows sent to DFH\n      - StateCustomerInvoice\n      - StateSupplierInvoice\n      - StateTransactionReport\n      - StateTransactionReportLC\n      - StatePaymentReport\n      - StatePaymentReportLC\n    - Use a cursor-based pagination, more efficient than using just dates\n      - cursor in request\n      - nextCursor in response\n    - Add Undefined values for ProfileType, FlowType & ProcessingRule\n      - These 3 properties may not be defined in Pending & Error states\n  - `1.4.0` : Fixes following 2026/10/02 SG5 meeting\n    - Fix typographic error on EmptyAttachment enum\n    - Add BInt2G processing rule\n    - E-reporting : update flowtype list \n      - Remove flow types : \n        - StateTransactionReport\n        - StateTransactionReportLC\n      - Replace with new flow types : \n        - StateCustomerTransactionReport\n        - StateCustomerTransactionReportLC\n        - StateSupplierTransactionReport\n        - StateSupplierTransactionReportLC\n    - Add Custom flow syntax for non-standard formats\n    - Add version endpoint\n",
     "contact": {
       "name": "AFNOR",
       "email": "sg5@afnor.org"
     },
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "servers": [
     {
@@ -220,13 +220,13 @@
             "required": false,
             "schema": {
               "type": "string",
+              "default": "Metadata",
               "enum": [
                 "Metadata",
                 "Original",
                 "Converted",
                 "ReadableView"
-              ],
-              "default": "Metadata"
+              ]
             }
           }
         ],
@@ -468,6 +468,32 @@
           }
         }
       }
+    },
+    "/v1/versions": {
+      "get": {
+        "tags": [
+          "Version"
+        ],
+        "summary": "Get API & Build versions",
+        "description": "Get API & Build versions",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/VersionGetResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400Response"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403Response"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500Response"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503Response"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -490,7 +516,7 @@
       },
       "ProcessingRule": {
         "type": "string",
-        "description": "- B2B                 : e-invoicing\n- B2BInt              : International B2B e-reporting\n- B2C                 : B2C e-reporting\n- B2G                 : e-invoicing for B2G sales\n- B2GInt\n- OutOfScope          : Out of scope (not regulated flow)\n- B2GOutOfScope\n- ArchiveOnly         : Archive only, no transmission\n- NotApplicable       : Not Applicable\n- Undefined           : Not yet defined when in Pending state or unable to define when in Error state\n",
+        "description": "- B2B                 : e-invoicing\n- B2BInt              : e-invoicing for International B2B e-reporting\n- B2C                 : e-invoicing for B2C e-reporting\n- B2G                 : e-invoicing for B2G sales\n- B2GInt              : e-invoicing to international administrations\n- BInt2G              : e-invoicing from international companies to french administration\n- OutOfScope          : Out of scope (not regulated flow)\n- B2GOutOfScope\n- ArchiveOnly         : Archive only, no transmission\n- NotApplicable       : Not Applicable\n- Undefined           : Not yet defined when in Pending state or unable to define when in Error state\n",
         "enum": [
           "B2B",
           "B2BInt",
@@ -506,18 +532,20 @@
       },
       "FlowSyntax": {
         "type": "string",
-        "description": "Syntax of the original file belonging to a flow",
+        "description": "Syntax of the original file belonging to a flow:\n\n    | Syntax    | Allowed Flows             |\n    |-----------|---------------------------|\n    | CII       | F2, F8, F9                |\n    | UBL       | F1, F2, F8, F9            |\n    | Factur-X  | F2, F8, F9                |\n    | CDAR      | F6                        |\n    | FRR       | 10.1, 10.2, 10.3, 10.4    |\n    | Custom    | F3 and others             |\n    | ----------|---------------------------|       ",
         "example": "CII",
         "enum": [
           "CII",
           "UBL",
           "Factur-X",
           "CDAR",
-          "FRR"
+          "FRR",
+          "Custom"
         ]
       },
       "FlowProfile": {
         "type": "string",
+        "description": "Here is the matching with expected BT-24 URN:\n\n    |  API Enumerate  |  Syntax  | URN / BT-24                                                             |\n    |-----------------|----------|-------------------------------------------------------------------------|\n    | Basic           | Factur-X | urn:factur-x.eu:1p0:basicwl                                             |\n    |                 | UBL/CII  |    NOT ALLOWED                                                          |\n    |-----------------|----------|-------------------------------------------------------------------------|\n    | CIUS            |   All    | urn:cen.eu:en16931:2017                                                 |\n    |-----------------|----------|-------------------------------------------------------------------------|\n    | Extended-CTC-FR | UBL/CII  | urn:cen.eu:en16931:2017#conformant#urn:cpro.gouv.fr:1p0:extended-ctc-fr |\n    |                 | Factur-X | urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended         |\n    |-----------------|----------|-------------------------------------------------------------------------|\n    | Undefined       |   All    |    NOT DEFINED                                                          |\n    |-----------------|----------|-------------------------------------------------------------------------|",
         "enum": [
           "Basic",
           "CIUS",
@@ -527,7 +555,7 @@
       },
       "FlowType": {
         "type": "string",
-        "description": "- `CustomerInvoice`: a non-self-billed outgoing invoice or a self-billed incoming invoice\n- `SupplierInvoice`: a non-self-billed incoming invoice or self-billed outgoing invoice\n- `CustomerInvoiceLC`: a lifecycle (CDAR) related to a customer invoice\n- `SupplierInvoiceLC`: a lifecycle (CDAR) related to supplier invoice\n- `StateCustomerInvoiceLC`: a customer invoice LC sent to DFH\n- `StateSupplierInvoiceLC`: a supplier invoice LC sent to DFH\n- `AggregatedCustomerTransactionReport` : a transaction e-reporting flow containing aggregated B2C sales (FRR 10.3)\n- `UnitaryCustomerTransactionReport`: a transaction e-reporting flow containing international B2B sales or a B2C transaction flow reported individually (FRR 10.1)\n- `AggregatedCustomerPaymentReport` : an e-reporting of collections flow containing collections linked to B2C sales (FRR 10.4)\n- `UnitaryCustomerPaymentReport` : an e-reporting of collections flow containing collections linked to unit international B2B sales or B2C sales (FRR 10.2)\n- `UnitarySupplierTransactionReport`: a transaction e-reporting flow containing international B2B purchases (FRR 10.1)\n- `MultiFlowReport`: an e-reporting flow which contains at least 2 different flow types (FRR 10)\n- `StateCustomerInvoice` : a reporting flow 1 sent to DFH related to an invoice of type ‘CustomerInvoice’\n- `StateSupplierInvoice` : a reporting flow 1 sent to DFH related to an invoice of type ‘SupplierInvoice’ for self-billing\n- `StateTransactionReport` : a transaction e-reporting flow 10.1 or 10.3 sent to the DFH\n- `StateTransactionReportLC` : a lifecycle for a StateTransactionReport flow\n- `StatePaymentReport` : a payment e-reporting flow 10.2 or 10.4 sent to DFH\n- `StatePaymentReportLC` : a lifecycle for a StatePaymentReport flow\n- `Undefined`            : Not yet defined when in Pending state or unable to define when in Error state\n",
+        "description": "- Invoice flow types : F2, F8, F9\n  - `CustomerInvoice`: a non-self-billed outgoing invoice or a self-billed incoming invoice\n  - `SupplierInvoice`: a non-self-billed incoming invoice or self-billed outgoing invoice\n- SC to PA Invoice Lifecycle CDAR flow types : F6\n  - `CustomerInvoiceLC`: a lifecycle (CDAR) related to a customer invoice\n  - `SupplierInvoiceLC`: a lifecycle (CDAR) related to supplier invoice\n- PA to DFH Invoice Lifecycle CDAR flow types : F6\n  - `StateCustomerInvoiceLC`: a customer invoice LC sent to DFH\n  - `StateSupplierInvoiceLC`: a supplier invoice LC sent to DFH\n- SC to PA ereporting flow types : F10.X\n  - `AggregatedCustomerTransactionReport`: a transaction e-reporting flow containing aggregated B2C sales (FRR 10.3)\n  - `UnitaryCustomerTransactionReport`: a transaction e-reporting flow containing international B2B sales or a B2C transaction flow reported individually (FRR 10.1)\n  - `AggregatedCustomerPaymentReport`:  an e-reporting of flow containing collections linked to B2C sales (FRR 10.4)\n  - `UnitaryCustomerPaymentReport`:     an e-reporting of flow containing collections linked to unit international B2B sales or B2C sales (FRR 10.2)\n  - `UnitarySupplierTransactionReport`: a transaction e-reporting flow containing international B2B purchases (FRR 10.1)\n  - `MultiFlowReport`:                  an e-reporting flow which contains at least 2 different flow types (FRR 10)\n- PA to DFH ereporting flow types : F1\n  - `StateCustomerInvoice`: a reporting flow 1 sent to DFH related to an invoice of type ‘CustomerInvoice’\n  - `StateSupplierInvoice`: a reporting flow 1 sent to DFH related to an invoice of type ‘SupplierInvoice’ for self-billing\n- PA to DFH ereporting flow types : F10\n  - `StateCustomerTransactionReport`: a transaction e-reporting flow 10.1 for B2B sales or 10.3 sent to the DFH\n  - `StateSupplierTransactionReport`: a transaction e-reporting flow 10.1 for B2B purchases sent to the DFH          \n  - `StatePaymentReport`:             a payment e-reporting flow 10.2 or 10.4 sent to DFH\n- DFH to PA ereporting lifcycle flow types : F6\n  - `StateCustomerTransactionReportLC`: a lifecycle for a StateCustomerTransactionReport flow    \n  - `StateSupplierTransactionReportLC`: a lifecycle for a StateSupplierTransactionReport flow              \n  - `StatePaymentReportLC`:             a lifecycle for a StatePaymentReport flow    \n- Undefined flow type when in process or in error\n  - `Undefined`:            Not yet defined when in Pending state or unable to define when in Error state",
         "example": "SupplierInvoice",
         "enum": [
           "CustomerInvoice",
@@ -544,8 +572,10 @@
           "MultiFlowReport",
           "StateCustomerInvoice",
           "StateSupplierInvoice",
-          "StateTransactionReport",
-          "StateTransactionReportLC",
+          "StateCustomerTransactionReport",
+          "StateCustomerTransactionReportLC",
+          "StateSupplierTransactionReport",
+          "StateSupplierTransactionReportLC",
           "StatePaymentReport",
           "StatePaymentReportLC",
           "Undefined"
@@ -553,7 +583,7 @@
       },
       "FlowDirection": {
         "type": "string",
-        "description": "Direction of the flow:\n  - `In`:  Incoming flow, from the PDP to the OD\n  - `Out`: Outgoing flow, from the OD to the PDP\n",
+        "description": "Direction of the flow:\n  - `In`:  Incoming flow, Received by the PDP from another\n  - `Out`: Outgoing flow, Sent by the PDP to another\n",
         "example": "Out",
         "enum": [
           "In",
@@ -562,7 +592,7 @@
       },
       "FlowAckStatus": {
         "type": "string",
-        "description": "- `Ok`: the following checks have passed:\n  - Anti virus\n  - Integrity checks\n  - Technical rules checks\n  - Unicity checks\n- `Error`: one of the previous test has failed\n- `Pending` : the flow is not yet integrated\n",
+        "description": "- `Ok`: the following checks have passed:\n  - Anti virus\n  - Integrity checks\n  - Technical rules checks\n  - Unicity checks\n  - Syntactic checks\n  - Semantic checks if not addressed by Lifecycle status\n- `Error`: one of the previous test has failed\n- `Pending`: the flow is not yet integrated\n",
         "enum": [
           "Pending",
           "Ok",
@@ -582,9 +612,9 @@
       },
       "ReasonCodeEnum": {
         "type": "string",
-        "description": "- `EmptyAttachement`      : One or more attachments are empty. (ie IRR_VID_PJ)\n- `AttachmentTypeError`   : The type and/or extension of one or more attachments is not compliant. (ie IRR_EXT_DOC)\n- `EmptyFlow`             : The binary flow is empty. (ie IRR_VID_F)\n- `OtherTechnicalError`   : Other technical error. (ie AUTRE)\n- `InvalidSchema`         : Invalid XML schema. (ie IRR_SYNTAX)\n- `FileSizeExceeded`      : File size limit reached. (ie IRR_TAILLE_F)\n- `FlowTypeError`         : The flow type and/or extension are not compliant. (ie IRR_TYPE_F)\n- `AlreadyExistingFlow`   : The flow has already been sent and received. (ie N/A)\n- `VirusFound`            : Presence of a virus. (ie IRR_ANTIVIRUS)\n- `ChecksumMismatch`      : Checksum provided is different from computed one\n- `InvoiceLCInvalidStatus`: One or more statuses are inconsistent\n- `InvoiceLCStatusError`  : One or more statuses are incorrect or not allowed\n- `InvoiceLCRuleError`    : One or more rules are not matched\n- `InvoiceLCAccessDenied` : One of the request is not authorized and requests permissions\n- `InvoiceLCAmountError`  : One or more amounts are not consistent in regards to the VAT\n",
+        "description": "The list of reason codes / AFNOR codes / Descr.\n\n    | API Enumerate         | AFNOR / PPF      | Description                                                   |\n    |-----------------------|------------------|---------------------------------------------------------------|\n    | EmptyAttachment       | IRR_VID_PJ       | One or more attachments are empty                             |\n    | AttachmentTypeError   | IRR_EXT_DOC      | The type or extension of one of attachments is not compliant  |\n    | EmptyFlow             | IRR_VID_F        | The binary flow is empty                                      |\n    | OtherTechnicalError   | AUTRE            | Other technical error                                         |\n    | InvalidSchema         | IRR_SYNTAX       | Invalid XML schema                                            |\n    | FileSizeExceeded      | IRR_TAILLE_F     | File size limit reached.                                      |\n    | FlowTypeError         | IRR_TYPE_F       | The flow type and/or extension are not compliant              |\n    | AlreadyExistingFlow   |    N/A           | The flow has already been sent and received                   |\n    | VirusFound            | IRR_ANTIVIRUS    | Presence of a virus                                           |\n    | ChecksumMismatch      |    N/A           | Checksum provided is different from computed one              |\n    | InvoiceLCInvalidStatus| REJ_INC          | One or more statuses are inconsistent                         |\n    | InvoiceLCStatusError  | REJ_INEX         | One or more statuses are incorrect or not allowed             |\n    | InvoiceLCRuleError    | REJ_RG           | One or more rules are not matched                             |\n    | InvoiceLCAccessDenied | REJ_HAB          | One of the request is not authorized and requests permissions |\n    | InvoiceLCAmountError  | REJ_ENCAISSEMENT | One or more amounts are not consistent in regards to the VAT  |\n    |-----------------------|------------------|---------------------------------------------------------------|",
         "enum": [
-          "EmptyAttachement",
+          "EmptyAttachment",
           "AttachmentTypeError",
           "EmptyFlow",
           "OtherTechnicalError",
@@ -961,6 +991,21 @@
           }
         },
         "description": "Error code"
+      },
+      "Version": {
+        "required": [
+          "apiVersion",
+          "buildVersion"
+        ],
+        "type": "object",
+        "properties": {
+          "apiVersion": {
+            "pattern": "^[0-9]*\\.[0-9]*(\\.[0-9]*)?",
+            "type": "string",
+            "description": "Version of the interface (/API) that was the reference for the realization/evolution of the component",
+            "example": "1.3.0"
+          }
+        }
       }
     },
     "responses": {
@@ -1170,6 +1215,16 @@
       },
       "Ok200EmptyResponse": {
         "description": "OK - Operation succeeded"
+      },
+      "VersionGetResponse": {
+        "description": "Version information of the API service",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Version"
+            }
+          }
+        }
       }
     },
     "parameters": {

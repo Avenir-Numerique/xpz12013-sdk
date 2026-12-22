@@ -5,9 +5,9 @@
   No-op si les specs sont absentes (génération conditionnée au juridique AFNOR — NEOTIMO-1417).
   Requiert Node.js (npx) et un JRE (openapi-generator tourne sur la JVM).
 .EXAMPLE
-  pwsh scripts/generate-clients.ps1 -Version 1.3.0
+  pwsh scripts/generate-clients.ps1 -Version 1.4.0
 #>
-param([string]$Version = "1.3.0")
+param([string]$Version = "1.4.0")
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
@@ -29,10 +29,15 @@ if (-not (Test-Path $flowSpec) -or -not (Test-Path $directorySpec)) {
 # cassé (npm run build échoue). On aplatit ReasonCode en simple `string` (sa forme ouverte fidèle)
 # dans des copies jetables passées au générateur — spec/ reste 1:1 avec la norme. Miroir du côté
 # .NET NSwag (An.Platform.Module.XpZ12013).
+#
+# Écarts de la v1.4.0 compensés de la même façon :
+#   - ProcessingRule : BInt2G est défini par la norme mais absent de l'énumération du swagger ;
+#   - FlowType : les deux valeurs supprimées en v1.4.0 restent lisibles (plateformes en v1.3.0) ;
+#   - Version : buildVersion est requis mais non décrit -> chaîne facultative.
 $work = Join-Path ([System.IO.Path]::GetTempPath()) ("xpz-gen-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 
-function Convert-FlattenReasonCode {
+function Convert-Spec {
     param([string]$Src, [string]$Dst)
     $doc = Get-Content $Src -Raw -Encoding UTF8 | ConvertFrom-Json
     $schemas = $doc.components.schemas
@@ -41,13 +46,24 @@ function Convert-FlattenReasonCode {
         $desc = $schemas.ReasonCode.description
         $schemas.ReasonCode = [pscustomobject]@{ type = 'string'; description = $desc }
     }
+    $extra = @{ ProcessingRule = @('BInt2G'); FlowType = @('StateTransactionReport', 'StateTransactionReportLC') }
+    foreach ($name in $extra.Keys) {
+        if ($schemas.PSObject.Properties.Name -contains $name) {
+            $schemas.$name.enum = @($schemas.$name.enum) + @($extra[$name] | Where-Object { $_ -notin $schemas.$name.enum })
+        }
+    }
+    if (($schemas.PSObject.Properties.Name -contains 'Version') -and
+        ($schemas.Version.properties.PSObject.Properties.Name -notcontains 'buildVersion')) {
+        $schemas.Version.properties | Add-Member buildVersion ([pscustomobject]@{ type = 'string'; description = 'Build version of the component' })
+        $schemas.Version.required = @($schemas.Version.required | Where-Object { $_ -ne 'buildVersion' })
+    }
     ($doc | ConvertTo-Json -Depth 100) | Set-Content -Path $Dst -Encoding UTF8
 }
 
 $flowFlat = Join-Path $work "flow-service.json"
 $directoryFlat = Join-Path $work "directory-service.json"
-Convert-FlattenReasonCode $flowSpec $flowFlat
-Convert-FlattenReasonCode $directorySpec $directoryFlat
+Convert-Spec $flowSpec $flowFlat
+Convert-Spec $directorySpec $directoryFlat
 $flowSpec = $flowFlat
 $directorySpec = $directoryFlat
 
