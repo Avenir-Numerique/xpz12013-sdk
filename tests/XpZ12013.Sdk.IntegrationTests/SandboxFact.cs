@@ -17,6 +17,19 @@ public sealed class SandboxFactAttribute : FactAttribute
 }
 
 /// <summary>
+/// A <see cref="TheoryAttribute"/> for the tests that write: it runs only with a Neotimo test key, on the
+/// Neotimo API (or a local server). A submission to another platform could be a real one.
+/// </summary>
+public sealed class NeotimoSandboxTheoryAttribute : TheoryAttribute
+{
+    public NeotimoSandboxTheoryAttribute()
+    {
+        if (!SandboxConfig.IsNeotimoSandbox)
+            Skip = "Dépôt réservé au simulateur Neotimo — définir XPZ_API_KEY avec une clé ak_test_…, sans autre XPZ_FLOW_URL.";
+    }
+}
+
+/// <summary>
 /// Reads the sandbox connection settings from environment variables: either a Neotimo sandbox key
 /// alone, or the URLs and OAuth2 credentials of any platform.
 /// </summary>
@@ -37,6 +50,12 @@ public static class SandboxConfig
         UseApiKey ||
         (FlowUrl is not null && DirectoryUrl is not null &&
          ClientId is not null && ClientSecret is not null && TokenUrl is not null);
+
+    /// <summary>A test key, sent to Neotimo or to this machine: the only case where writing is safe.</summary>
+    public static bool IsNeotimoSandbox =>
+        ApiKey?.StartsWith("ak_test_", StringComparison.Ordinal) == true &&
+        Uri.TryCreate(FlowUrl, UriKind.Absolute, out var url) &&
+        (url.IsLoopback || (url.Scheme == Uri.UriSchemeHttps && url.Host == new Uri(NeotimoUrl).Host));
 
     // An undefined GitHub secret reaches the job as an empty variable.
     private static string? Read(string name) =>
