@@ -17,7 +17,9 @@ dotnet test tests/XpZ12013.Sdk.Tests/XpZ12013.Sdk.Tests.csproj -c Release
 Les **tests d'intégration** (`tests/XpZ12013.Sdk.IntegrationTests`) ne s'exécutent que si les
 variables d'environnement du sandbox sont définies : `XPZ_API_KEY` seule (clé `ak_test_…` du bac à
 sable Neotimo), ou les accès OAuth2 d'une autre plateforme (`XPZ_FLOW_URL`, `XPZ_DIRECTORY_URL`,
-`XPZ_CLIENT_ID`, `XPZ_CLIENT_SECRET`, `XPZ_TOKEN_URL`) ; sinon ils sont ignorés.
+`XPZ_CLIENT_ID`, `XPZ_CLIENT_SECRET`, `XPZ_TOKEN_URL`) ; sinon ils sont ignorés. Ils ne font que lire, sauf
+`FlowSubmissionIntegrationTests`, qui dépose trois flux fictifs : il ne tourne que sur le simulateur Neotimo,
+avec une clé `ak_test_…`.
 
 Les **tests du client Java** (`tests/java-flow`, JDK 11+ et Maven) s'exécutent contre le client
 installé localement. Ils sont hors de `clients/`, que la génération efface et recrée :
